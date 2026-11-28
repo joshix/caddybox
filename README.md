@@ -10,10 +10,11 @@ Content should be added by binding a host volume over that path, or by `COPY`ing
 
 ## Image Tags
 
-Images are built by GitHub Actions and published to `ghcr.io/joshix/caddy`:
+A GitHub Action builds images and publishes them to `ghcr.io/joshix/caddy`:
 
-* `ghcr.io/joshix/caddy:2.11.9` - A release, built from the git tag `v2.11.9`. The image tag drops the leading `v`.
-* `ghcr.io/joshix/caddy:2.11`, `ghcr.io/joshix/caddy:2` - The newest release in that minor or major version line. These move to each new release, e.g., `:2.11` will point at `2.11.10` once it is published.
+* `ghcr.io/joshix/caddy:2.11.9` - A release built from the git tag `v2.11.9`. The image tag drops the `v` prefix.
+* `ghcr.io/joshix/caddy:2.11` - The newest release in that minor version line. E.g., always the latest 2.11, but never 2.12.
+* `ghcr.io/joshix/caddy:2` - The newest release in that major version line. E.g., always the latest 2.x, but never 3.x.
 * `ghcr.io/joshix/caddy:latest` - The current `master` branch (also tagged `:master`).
 * `ghcr.io/joshix/caddy:sha-<commit>` - A specific commit.
 
@@ -110,7 +111,7 @@ $ docker run -d -p 8080:8080 -p 8443:8443 -v ./site:/var/www:ro ghcr.io/joshix/c
 
 ### Automatic *Let's Encrypt* TLS
 
-Caddy can [automatically acquire and renew TLS keys and certificates][caddyautotls] to secure connections using the *Let's Encrypt* project's ACME protocol. Because this container runs the `caddy` executable as an unprivileged user, it cannot bind privileged ports (port numbers < 1024) without further arrangement. This container is intended for use behind a container network like that provided by Docker or the Kubernetes CNI. Usually TLS termination happens at the edge of the container host network rather than at the HTTPd.
+Caddy can [automatically acquire and renew TLS keys and certificates][caddyautotls] using the ACME protocol. Doing so requires further arrangement not covered in this README.
 
 ## Cloning this repo
 
