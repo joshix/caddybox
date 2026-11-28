@@ -1,7 +1,7 @@
 FROM golang:1.27 AS builder
 RUN mkdir /build
 WORKDIR /build
-RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
+RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4
 RUN xcaddy build v2.11.9
 
 FROM scratch
