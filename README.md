@@ -1,12 +1,21 @@
 # Caddy container image
 
-[![Container Image on Quay](https://quay.io/repository/joshix/caddy/status "Container Image on Quay")][quay-joshix-caddy]
+[![Container image](https://github.com/joshix/caddybox/actions/workflows/container.yml/badge.svg "Container image")][ghcr-joshix-caddy]
 
-This container image encapsulates a [*Caddy*][caddy] HTTP server. It is built `FROM` the [*scratch* image][scratchimg] and executes a statically-linked `caddy` binary with no added [modules][caddons]. It includes a tiny `index.html` landing page so that it can be demonstrated without configuration on any container host by invoking e.g., `docker run -d -P quay.io/joshix/caddy`.
+This container image encapsulates a [*Caddy*][caddy] HTTP server. It is built `FROM` the [*scratch* image][scratchimg] and executes a statically-linked `caddy` binary with no added [modules][caddons]. It includes a tiny `index.html` landing page so that it can be demonstrated without configuration on any container host by invoking e.g., `docker run -d -P ghcr.io/joshix/caddy`.
 
 By default this caddy listens on the container's `EXPOSE`d TCP port #8080 and attempts to fulfill requests with files beneath the container's `/var/www/html/`.
 
 Content should be added by binding a host volume over that path, or by `COPY`ing/`ADD`ing files there when building an image `FROM` this one. Adding a `Caddyfile` through the same mechanisms allows configuration of the web server and sites as described in the [Caddy documentation][caddydocs].
+
+## Image Tags
+
+Images are built by GitHub Actions and published to `ghcr.io/joshix/caddy`:
+
+* `ghcr.io/joshix/caddy:2.11.9` - A release, built from the git tag `v2.11.9`. The image tag drops the leading `v`.
+* `ghcr.io/joshix/caddy:2.11`, `ghcr.io/joshix/caddy:2` - The newest release in that minor or major version line. These move to each new release, e.g., `:2.11` will point at `2.11.10` once it is published.
+* `ghcr.io/joshix/caddy:latest` - The current `master` branch (also tagged `:master`).
+* `ghcr.io/joshix/caddy:sha-<commit>` - A specific commit.
 
 ## Container File System
 
@@ -27,7 +36,7 @@ There are at least two ways to provide Caddy with content and configuration.
 $ ls site/html
   index.html
   [...]
-$ docker run -d -p 8080:8080 -v ./site:/var/www:ro quay.io/joshix/caddy
+$ docker run -d -p 8080:8080 -v ./site:/var/www:ro ghcr.io/joshix/caddy
 ```
 
 OR,
@@ -41,7 +50,7 @@ $ ls
   index.html
   [...]
 $ cat Dockerfile
-  FROM quay.io/joshix/caddy
+  FROM ghcr.io/joshix/caddy
   COPY . /var/www/html
 $ docker build -t "com.mysite-caddy" .
 $ docker run -d -p 8080:8080 com.mysite-caddy
@@ -65,7 +74,7 @@ $ cat site/html/Caddyfile
     }
   }
   [...]
-$ docker run -d -p 8080:8080 -v ./site:/var/www:ro quay.io/joshix/caddy
+$ docker run -d -p 8080:8080 -v ./site:/var/www:ro ghcr.io/joshix/caddy
 ```
 
 ### Manual TLS
@@ -96,7 +105,7 @@ $ cat site/html/Caddyfile
     }
   }
   [...]
-$ docker run -d -p 8080:8080 -p 8443:8443 -v ./site:/var/www:ro quay.io/joshix/caddy
+$ docker run -d -p 8080:8080 -p 8443:8443 -v ./site:/var/www:ro ghcr.io/joshix/caddy
 ```
 
 ### Automatic *Let's Encrypt* TLS
@@ -128,5 +137,5 @@ cp caddy [...]/caddybox/rootfs/bin/caddy
 [caddydocs]: https://caddyserver.com/docs
 [Dockerfile]: Dockerfile
 [multi-stage-build]: https://docs.docker.com/build/building/multi-stage/
-[quay-joshix-caddy]: https://quay.io/repository/joshix/caddy
+[ghcr-joshix-caddy]: https://github.com/joshix/caddybox/pkgs/container/caddy
 [scratchimg]: https://hub.docker.com/_/scratch/
