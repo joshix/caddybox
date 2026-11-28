@@ -10,7 +10,7 @@ Content should be added by binding a host volume over that path, or by `COPY`ing
 
 ## Image Tags
 
-A GitHub Action builds images and publishes them to `ghcr.io/joshix/caddy`:
+A GitHub Action builds images for `linux/amd64` and `linux/arm64` and publishes them to `ghcr.io/joshix/caddy`. Pulls select the matching architecture automatically.
 
 * `ghcr.io/joshix/caddy:2.11.9` - A release built from the git tag `v2.11.9`. The image tag drops the `v` prefix.
 * `ghcr.io/joshix/caddy:2.11` - The newest release in that minor version line. E.g., always the latest 2.11, but never 2.12.
